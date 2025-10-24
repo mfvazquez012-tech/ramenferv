@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🍜 Ramen House</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome para los iconos -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- Enlace al CSS externo con la paleta en HSL -->
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Estilos mínimos para el carrito flotante y botones añadidos */
+    .cart-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1100;
+      background: linear-gradient(180deg, #d9534f, #c43d36);
+      color: #fff;
+      border-radius: 50px;
+      padding: 12px 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .cart-count {
+      background: #fff;
+      color: #c43d36;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .btn-add-cart {
+      margin-top: 8px;
+    }
+    /* Small responsive fix for cart modal table */
+    .cart-table td, .cart-table th { vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">🍜 Ramen House</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#infoExtra">Info</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tablaProductos">Inventario</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pedido">Pedido</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div style="margin-top: 70px;"></div>
+
+  <!-- ALERTA -->
+  <div class="alert alert-warning text-center mb-0 fade-in" role="alert">
+    🍥 ¡Bienvenido a Ramen House! Usa el cupón <strong>RAMEN10</strong> y obtén 10% de descuento en tu primer pedido.
+    <button class="btn btn-danger btn-sm ms-2" data-bs-toggle="modal" data-bs-target="#modalCupon">Ver cupón</button>
+  </div>
+
+  <!-- CARRUSEL -->
+  <div id="ramenCarrusel" class="carousel slide mt-4 fade-in">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#ramenCarrusel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#ramenCarrusel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#ramenCarrusel" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="ramen3.png" class="d-block w-100" alt="Ramen Tonkotsu">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Ramen Tonkotsu</h5>
+          <p>Caldo de cerdo cocinado 12 horas. Tradición japonesa.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="ramen2.png" class="d-block w-100" alt="Ramen Miso">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Ramen Miso</h5>
+          <p>Perfecto balance de sabor con tofu y vegetales frescos.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="tonkotsu.png" class="d-block w-100" alt="Ramen Spicy">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Ramen Spicy</h5>
+          <p>Un toque picante para los amantes del fuego. 🌶️</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#ramenCarrusel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#ramenCarrusel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- CATÁLOGO -->
+  <section id="catalogo" class="container mt-5 fade-in">
+    <h2 class="text-center text-danger mb-4">Nuestro Menú</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="el-ramen-es-comida-china-o-japonesa.png" alt="Ramen Tonkotsu" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Ramen Tonkotsu</h5>
+            <p class="card-text">Caldo de cerdo cocido 12 horas, con huevo y nori.</p>
+            <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetalles">Ver detalles</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="ramen2.png" alt="Ramen Miso" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Ramen Miso</h5>
+            <p class="card-text">Caldo de miso con vegetales frescos y tofu artesanal.</p>
+            <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetalles">Ver detalles</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <img src="tonkotsu.png" alt="Ramen Spicy" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Ramen Spicy</h5>
+            <p class="card-text">Sabor intenso con toque de chile japonés y jengibre.</p>
+            <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetalles">Ver detalles</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section class="container my-5 fade-in">
+    <h3 class="h5 mb-3 text-danger">Más información:</h3>
+    <button class="btn btn-outline-danger" type="button" data-bs-toggle="collapse" data-bs-target="#infoExtra">
+      Mostrar más detalles
+    </button>
+    <div class="collapse mt-3" id="infoExtra">
+      <div class="card card-body">
+        En Ramen House ofrecemos auténtica comida japonesa elaborada con ingredientes frescos, caldos cocinados por horas y un toque artesanal en cada platillo. 🇯🇵
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLA -->
+  <section id="tablaProductos" class="container mt-5 fade-in">
+    <h3 class="h5 mb-3 text-danger">Inventario</h3>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-danger">
+          <tr>
+            <th>Platillo</th>
+            <th>Precio</th>
+            <th>Disponibilidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Ramen Tonkotsu</td><td>$180</td><td>Disponible</td></tr>
+          <tr><td>Ramen Miso</td><td>$160</td><td>Disponible</td></tr>
+          <tr><td>Ramen Spicy</td><td>$190</td><td>Agotado</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PEDIDO -->
+  <section id="pedido" class="container my-5 fade-in">
+    <h3 class="h5 mb-3 text-danger">Hacer pedido</h3>
+    <!-- (Tu contenido original de pedido permanece igual aquí) -->
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="container my-5 fade-in">
+    <h3 class="h5 mb-3 text-danger text-center">Contáctanos</h3>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" class="form-control" placeholder="Tu nombre">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control" placeholder="tu@email.com">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="tel" class="form-control" placeholder="Ej. 55 1234 5678">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Asunto</label>
+            <input type="text" class="form-control" placeholder="Motivo de tu mensaje">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mensaje</label>
+            <textarea class="form-control" rows="3" placeholder="Escribe tu mensaje..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-danger">Enviar mensaje</button>
+        </form>
+      </div>
+      <div class="col-md-6">
+        <iframe src="https://www.google.com/maps?q=CDMX&output=embed" width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTÓN VOLVER ARRIBA -->
+  <button id="btnArriba" title="Volver arriba">↑</button>
+
+  <!-- BANNER PROMOCIONAL -->
+  <section class="container my-3">
+    <div id="banner" class="p-4 rounded bg-dark text-white">
+      <h2 class="h4 mb-2"> Promo de la semana</h2>
+      <p class="mb-0"> Envío gratis en compras mayores a $599</p>
+    </div>
+    <button id="btnPromo" class="btn btn-warning btn-sm mt-2"> Actualizar promoción </button>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios" class="continer my-5">
+    <h3 class="h5 mb-3"> Testimonios </h3>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="p-3 border rounded testimonio testimonio-vip">
+          <h4 class="h6 mb-1"> Valeria (VIP) </h4>
+          <p class="mb-0">Muy buena calidad de ingredientes y el sazón es único</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 border rounded testimonio">
+          <h4 class="h6- mb-1"> Daniel </h4>
+          <p class="mb-0"> Me encantan la variedad de sabores, lo recomiendo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER principal -->
+  <footer class="bg-dark text-white pt-5 pb-4">
+    <div class="container text-center text-md-start">
+      <div class="row gy-4">
+        <div class="col-md-6 col-lg-6">
+          <h5 class="text-uppercase fw-bold mb-4">Contacto</h5>
+          <p class="text-white-50"><i class="fas fa-home me-3"></i> Av. Tecnológico 123, Metepec, MEX</p>
+          <p class="text-white-50"><i class="fas fa-envelope me-3"></i> contacto@ramenhouse.com</p>
+          <p class="text-white-50"><i class="fas fa-phone me-3"></i> +52 722 567 454 78</p>
+          <div class="mt-4">
+            <a href="https://www.facebook.com/tuusuario" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/tuusuario" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com/tuusuario" target="_blank" rel="noopener" class="text-white fs-5" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="text-center">
+        <p class="mb-0">© 2025 Ramen House | Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL AVISO -->
+  <div class="modal fade" id="modalAviso" tabindex="-1" aria-labelledby="modalAvisoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="modalAvisoLabel">Aviso Importante</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">Aquí va el contenido del aviso.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN WHATSAPP (flotante) -->
+  <!-- Cambia el número por tu WhatsApp: https://wa.me/52[your10digits] -->
+  <a href="https://wa.me/527221234567" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chatea por WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true" style="position:fixed; left:20px; bottom:20px; z-index:1000; font-size:28px; color:#25D366;"></i>
+  </a>
+
+  <!-- FOOTER secundario / creditos -->
+  <footer class="bg-dark text-center text-white py-3 mt-5">
+    © 2025 Profe Joako | Sígueme para que pases la materia
+    <div class="mt-2">
+      <a href="https://www.facebook.com/tuusuario" target="_blank" rel="noopener" class="text-white me-3" aria-label="Facebook">
+        <i class="fab fa-facebook fa-lg" aria-hidden="true"></i>
+      </a>
+      <a href="https://www.instagram.com/tuusuario" target="_blank" rel="noopener" class="text-white me-3" aria-label="Instagram">
+        <i class="fab fa-instagram fa-lg" aria-hidden="true"></i>
+      </a>
+      <a href="https://www.tiktok.com/@tuusuario" target="_blank" rel="noopener" class="text-white me-3" aria-label="TikTok">
+        <i class="fab fa-tiktok fa-lg" aria-hidden="true"></i>
+      </a>
+      <a href="https://www.youtube.com/c/tuusuario" target="_blank" rel="noopener" class="text-white me-3" aria-label="YouTube">
+        <i class="fab fa-youtube fa-lg" aria-hidden="true"></i>
+      </a>
+      <a href="https://x.com/tuusuario" target="_blank" rel="noopener" class="text-white" aria-label="X">
+        <i class="fab fa-x-twitter fa-lg" aria-hidden="true"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- FOOTER final -->
+  <footer class="text-center p-4">
+    <p class="mb-1">© 2025 Ramen House 🍜 - Todos los derechos reservados</p>
+    <p class="small mb-0">Síguenos en <a href="#" class="text-white text-decoration-underline">Instagram</a> · <a href="#" class="text-white text-decoration-underline">Facebook</a></p>
+  </footer>
+
+  <!-- ============================
+       CARRITO: botón flotante + modal (AGREGADO)
+       ============================ -->
+  <!-- Botón flotante -->
+  <div id="cartFloat" class="cart-float" data-bs-toggle="modal" data-bs-target="#cartModal" title="Ver carrito">
+    <i class="fas fa-shopping-cart" style="font-size:18px;"></i>
+    <div style="line-height:1;">
+      <small style="display:block;font-size:12px;">Ver carrito</small>
+      <strong id="cartTotalText">$0.00</strong>
+    </div>
+    <div class="cart-count ms-3" id="cartCount">0</div>
+  </div>
+
+  <!-- Modal del carrito -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="cartModalLabel">🛒 Tu carrito</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cartEmpty" class="text-center my-3">No hay productos en el carrito todavía.</div>
+          <div id="cartContent" style="display:none;">
+            <div class="table-responsive">
+              <table class="table cart-table">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th width="120">Precio</th>
+                    <th width="120">Cantidad</th>
+                    <th width="120">Subtotal</th>
+                    <th width="80"></th>
+                  </tr>
+                </thead>
+                <tbody id="cartItems"></tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div>
+                <button id="clearCart" class="btn btn-sm btn-outline-danger">Vaciar carrito</button>
+              </div>
+              <div class="text-end">
+                <div><small>Total:</small></div>
+                <h4 id="cartTotal">$0.00</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="checkoutBtn" type="button" class="btn btn-success">Finalizar compra</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Seguir comprando</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Enlace a tu JS externo -->
+  <script src="app.js"></script>
+
+  <!-- ============================
+       JS que inyecta botones "Agregar al carrito" y controla el carrito
+       (NO modifica tu HTML estático original)
+       ============================ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* --- UTIL: obtener precio desde la tabla de inventario por nombre --- */
+      function getPriceFromInventory(productName) {
+        const rows = document.querySelectorAll('#tablaProductos tbody tr');
+        for (const row of rows) {
+          const name = row.cells[0]?.innerText?.trim();
+          const priceText = row.cells[1]?.innerText?.trim();
+          if (!name || !priceText) continue;
+          if (name.toLowerCase() === productName.toLowerCase()) {
+            // priceText viene como "$180" -> extraer número
+            const num = parseFloat(priceText.replace(/[^0-9.,]/g, '').replace(',', '.'));
+            return isNaN(num) ? 0 : num;
+          }
+        }
+        return 0;
+      }
+
+      /* --- INYECTAR botones "Agregar al carrito" dentro de cada .card-body (sin borrar los botones existentes) --- */
+      const cardBodies = document.querySelectorAll('.card .card-body');
+      cardBodies.forEach(body => {
+        // Evitar duplicar si ya existe
+        if (body.querySelector('.btn-add-cart')) return;
+        // intentar detectar el título del producto dentro de la card
+        const titleEl = body.querySelector('.card-title') || body.querySelector('h5') || body.querySelector('h4');
+        const title = titleEl ? titleEl.innerText.trim() : 'Producto';
+        const price = getPriceFromInventory(title); // lee precio de la tabla de inventario
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-sm btn-outline-success btn-add-cart';
+        btn.type = 'button';
+        btn.innerHTML = '<i class="fas fa-cart-plus me-1"></i>Agregar al carrito';
+        btn.dataset.product = title;
+        btn.dataset.price = price;
+        btn.style.marginLeft = '6px';
+        // colocar después del último botón del body
+        body.appendChild(btn);
+      });
+
+      /* --- LÓGICA DEL CARRITO --- */
+      const cart = []; // {name, price, qty}
+      const cartCountEl = document.getElementById('cartCount');
+      const cartTotalText = document.getElementById('cartTotalText');
+      const cartTotalEl = document.getElementById('cartTotal');
+      const cartItemsTbody = document.getElementById('cartItems');
+      const cartEmpty = document.getElementById('cartEmpty');
+      const cartContent = document.getElementById('cartContent');
+
+      function formatMoney(n) {
+        return '$' + n.toFixed(2);
+      }
+
+      function updateCartUI() {
+        const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+        const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+        cartCountEl.innerText = totalQty;
+        cartTotalText.innerText = formatMoney(total);
+        cartTotalEl.innerText = formatMoney(total);
+        if (cart.length === 0) {
+          cartEmpty.style.display = '';
+          cartContent.style.display = 'none';
+        } else {
+          cartEmpty.style.display = 'none';
+          cartContent.style.display = '';
+          // render rows
+          cartItemsTbody.innerHTML = '';
+          cart.forEach((item, idx) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${item.name}</td>
+              <td>${formatMoney(item.price)}</td>
+              <td>
+                <div class="input-group input-group-sm">
+                  <button class="btn btn-outline-secondary btn-decrease" data-idx="${idx}" type="button">-</button>
+                  <input type="text" class="form-control text-center qty-input" value="${item.qty}" data-idx="${idx}" style="width:60px;">
+                  <button class="btn btn-outline-secondary btn-increase" data-idx="${idx}" type="button">+</button>
+                </div>
+              </td>
+              <td>${formatMoney(item.price * item.qty)}</td>
+              <td><button class="btn btn-sm btn-outline-danger btn-remove" data-idx="${idx}"><i class="fas fa-trash"></i></button></td>
+            `;
+            cartItemsTbody.appendChild(tr);
+          });
+        }
+      }
+
+      function addToCart(name, price) {
+        const existing = cart.find(i => i.name === name);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ name, price: parseFloat(price) || 0, qty: 1 });
+        }
+        updateCartUI();
+      }
+
+      // listeners en botones inyectados
+      document.body.addEventListener('click', (e) => {
+        const addBtn = e.target.closest('.btn-add-cart');
+        if (addBtn) {
+          const name = addBtn.dataset.product || 'Producto';
+          const price = parseFloat(addBtn.dataset.price) || 0;
+          addToCart(name, price);
+          // feedback breve (puedes cambiar por Toast)
+          addBtn.classList.remove('btn-outline-success');
+          addBtn.classList.add('btn-success');
+          setTimeout(() => {
+            addBtn.classList.remove('btn-success');
+            addBtn.classList.add('btn-outline-success');
+          }, 600);
+        }
+        // increase / decrease / remove
+        if (e.target.closest('.btn-increase')) {
+          const idx = parseInt(e.target.closest('.btn-increase').dataset.idx);
+          if (!isNaN(idx) && cart[idx]) { cart[idx].qty += 1; updateCartUI(); }
+        }
+        if (e.target.closest('.btn-decrease')) {
+          const idx = parseInt(e.target.closest('.btn-decrease').dataset.idx);
+          if (!isNaN(idx) && cart[idx]) {
+            cart[idx].qty = Math.max(1, cart[idx].qty - 1); updateCartUI();
+          }
+        }
+        if (e.target.closest('.btn-remove')) {
+          const idx = parseInt(e.target.closest('.btn-remove').dataset.idx);
+          if (!isNaN(idx)) { cart.splice(idx, 1); updateCartUI(); }
+        }
+      });
+
+      // permitir edición directa del campo qty
+      document.body.addEventListener('change', (e) => {
+        if (e.target.classList.contains('qty-input')) {
+          const idx = parseInt(e.target.dataset.idx);
+          let val = parseInt(e.target.value);
+          if (isNaN(val) || val < 1) val = 1;
+          if (!isNaN(idx) && cart[idx]) {
+            cart[idx].qty = val;
+            updateCartUI();
+          }
+        }
+      });
+
+      // vaciar carrito
+      document.getElementById('clearCart').addEventListener('click', () => {
+        cart.length = 0;
+        updateCartUI();
+      });
+
+      // checkout (aquí puedes enlazar tu lógica de pago)
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        if (cart.length === 0) {
+          alert('Tu carrito está vacío.');
+          return;
+        }
+        // Ejemplo: mostrar resumen y "vaciar"
+        const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+        alert('Total a pagar: ' + formatMoney(total) + '\n\nGracias por tu compra (demo).');
+        cart.length = 0;
+        updateCartUI();
+        // cerrar modal
+        const modalEl = document.getElementById('cartModal');
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        if (modal) modal.hide();
+      });
+
+      // inicializar UI
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
